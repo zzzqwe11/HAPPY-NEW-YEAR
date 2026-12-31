@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#101a2b">
+    <title>С Новым годом!</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        С НОВЫМ ГОДОМ <span>✦</span>
+    </a>
+
+    <div class="counter" id="counter">Начало</div>
+</header>
+
+<main class="stage">
+
+    <!-- ПРИВЕТСТВИЕ -->
+
+    <section class="intro screen active">
+
+        <div class="snow snow-one">✧</div>
+        <div class="snow snow-two">✦</div>
+
+        <div class="intro-content">
+
+            <p class="eyebrow">
+                НАШ ГОД · НАШИ МОМЕНТЫ
+            </p>
+
+            <h1>Ну что ж, привет!</h1>
+
+            <p class="lead">
+                Хочу показать тебе,<br>
+                как мы провели этот год.
+            </p>
+
+            <p class="hint">
+                Впереди — 10 воспоминаний
+                и немного новогоднего тепла.
+            </p>
+
+            <button class="start-btn" id="startBtn">
+                Начать путешествие <span>→</span>
+            </button>
+
+        </div>
+
+        <div class="intro-bottom">
+            Листай влево, чтобы увидеть следующий момент
+        </div>
+
+    </section>
+
+
+    <!-- ФОТОГРАФИИ -->
+
+    <section class="story screen" id="story">
+
+        <div class="photo-wrap">
+
+            <img id="photo" src="" alt="Семейное воспоминание">
+
+            <div class="photo-placeholder" id="placeholder">
+                <span>✦</span>
+                <b>Здесь будет фотография</b>
+                <small>Проверьте наличие файла в папке images</small>
+            </div>
+
+            <div class="photo-shade"></div>
+
+            <div class="photo-number" id="photoNumber">
+                01 / 10
+            </div>
+
+        </div>
+
+        <div class="message">
+
+            <p class="eyebrow" id="eyebrow">
+                МОМЕНТ № 01
+            </p>
+
+            <h2 id="heading">
+                Год, который хочется помнить
+            </h2>
+
+            <p id="caption">
+                Пусть в памяти останется всё самое светлое.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ПЕРЕКЛЮЧЕНИЕ -->
+
+    <div class="controls" id="controls" hidden>
+
+        <button class="nav-btn" id="prev"
+                aria-label="Предыдущая фотография">
+            <span>←</span>
+        </button>
+
+        <div class="dots" id="dots"></div>
+
+        <button class="nav-btn" id="next"
+                aria-label="Следующая фотография">
+            <span>→</span>
+        </button>
+
+    </div>
+
+
+    <!-- ФИНАЛ -->
+
+    <section class="ending screen" id="ending">
+
+        <div class="ending-card">
+
+            <div class="big-star">✦</div>
+
+            <p class="eyebrow">
+                С ЛЮБОВЬЮ И ТЕПЛОМ
+            </p>
+
+            <h2>С Новым годом!</h2>
+
+            <p>
+                Пусть впереди нас ждёт ещё больше поводов
+                собираться вместе, смеяться, мечтать
+                и создавать новые воспоминания.
+            </p>
+
+            <p class="sign">
+                Обнимаю ❤️
+            </p>
+
+            <button class="start-btn" id="againBtn">
+                Посмотреть ещё раз <span>↻</span>
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="./script.js"></script>
+
+</body>
+</html>

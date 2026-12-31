@@ -1,0 +1,654 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #e7c98b;
+    --text: #f7f4ed;
+    --muted: #b9c3d0;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    font-family: 'Manrope', Arial, sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at 70% 20%,
+            #263954 0%,
+            #15243a 45%,
+            #0d1625 100%
+        );
+}
+
+/* ШАПКА */
+
+.topbar {
+    height: 75px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff18;
+    position: relative;
+    z-index: 5;
+}
+
+.brand {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.counter {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* ОСНОВНАЯ ОБЛАСТЬ */
+
+.stage {
+    height: calc(100vh - 75px);
+    height: calc(100dvh - 75px);
+    min-height: 0;
+    position: relative;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ПРИВЕТСТВИЕ */
+
+.intro {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+.intro-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(45px, 8vw, 85px);
+    margin-bottom: 25px;
+}
+
+.lead {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(23px, 3vw, 34px);
+    line-height: 1.5;
+}
+
+.hint {
+    margin-top: 25px;
+    margin-bottom: 35px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.start-btn {
+    background: var(--gold);
+    border: none;
+    border-radius: 40px;
+    padding: 17px 27px;
+    color: #182236;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px);
+    background: #f5dcaa;
+}
+
+.start-btn span {
+    margin-left: 15px;
+    font-size: 18px;
+}
+
+.intro-bottom {
+    position: absolute;
+    bottom: 25px;
+    color: #8f9bad;
+    font-size: 11px;
+}
+
+.snow {
+    position: absolute;
+    color: #e7c98b50;
+    font-size: 100px;
+    pointer-events: none;
+}
+
+.snow-one {
+    top: 10%;
+    left: 8%;
+}
+
+.snow-two {
+    bottom: 10%;
+    right: 8%;
+}
+
+/* ФОТОГРАФИИ */
+
+.story {
+    align-items: center;
+    justify-content: center;
+    gap: 65px;
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px;
+}
+
+.photo-wrap {
+    position: relative;
+    flex: 1.2;
+    height: min(65vh, 570px);
+    min-height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #40516a, #1a2a41);
+    box-shadow: 0 25px 80px #0006;
+}
+
+.photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: none;
+    place-content: center;
+    text-align: center;
+    gap: 12px;
+    padding: 20px;
+}
+
+.photo-placeholder span {
+    color: var(--gold);
+    font-size: 50px;
+}
+
+.photo-placeholder b {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+}
+
+.photo-placeholder small {
+    color: var(--muted);
+}
+
+.photo-shade {
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(transparent, #07101c66);
+    pointer-events: none;
+}
+
+.photo-number {
+    position: absolute;
+    bottom: 20px;
+    left: 25px;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 8px #000;
+}
+
+/* ТЕКСТ */
+
+.message {
+    flex: .8;
+    max-width: 400px;
+    min-width: 0;
+}
+
+.message h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+.message p:last-child {
+    color: #c4ccd7;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* ПЕРЕКЛЮЧЕНИЕ */
+
+.controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    z-index: 4;
+}
+
+.controls[hidden] {
+    display: none;
+}
+
+.nav-btn {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ffffff50;
+    border-radius: 50%;
+    background: #ffffff10;
+    color: white;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+    direction: ltr;
+    unicode-bidi: isolate;
+    transform: none;
+}
+
+.nav-btn span {
+    display: block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    transform: none;
+}
+
+.nav-btn:hover {
+    background: var(--gold);
+    color: #182236;
+}
+
+.nav-btn:active {
+    transform: scale(.94);
+}
+
+.dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border: none;
+    border-radius: 50%;
+    background: #738197;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: var(--gold);
+    transform: scale(1.7);
+}
+
+/* ФИНАЛ */
+
+.ending {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.ending-card {
+    max-width: 650px;
+}
+
+.big-star {
+    color: var(--gold);
+    font-size: 50px;
+    margin-bottom: 25px;
+}
+
+.ending h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(45px, 8vw, 80px);
+    margin-bottom: 25px;
+}
+
+.ending-card > p:not(.eyebrow):not(.sign) {
+    color: #c4ccd7;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.sign {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--gold);
+    font-size: 25px;
+    margin: 25px 0;
+}
+
+/* ПЛАНШЕТЫ */
+
+@media (max-width: 900px) {
+    .story {
+        gap: 30px;
+        padding: 25px;
+    }
+
+    .photo-wrap {
+        height: min(60vh, 500px);
+    }
+
+    .message h2 {
+        font-size: clamp(28px, 4vw, 40px);
+    }
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media (max-width: 720px) {
+    .topbar {
+        height: 58px;
+        padding: 0 16px;
+    }
+
+    .brand {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .counter {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .stage {
+        height: calc(100vh - 58px);
+        height: calc(100dvh - 58px);
+        min-height: 0;
+        padding: 12px 14px 78px;
+    }
+
+    .intro {
+        padding: 20px 12px;
+    }
+
+    .intro h1 {
+        font-size: clamp(38px, 11vw, 58px);
+        margin-bottom: 18px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        margin-bottom: 17px;
+    }
+
+    .lead {
+        font-size: clamp(21px, 6vw, 28px);
+        line-height: 1.45;
+    }
+
+    .hint {
+        font-size: 12px;
+        line-height: 1.6;
+        margin-top: 20px;
+        margin-bottom: 27px;
+    }
+
+    .start-btn {
+        padding: 15px 22px;
+        font-size: 12px;
+    }
+
+    .intro-bottom {
+        bottom: 14px;
+        left: 10px;
+        right: 10px;
+        font-size: 9px;
+    }
+
+    .snow {
+        font-size: 65px;
+    }
+
+    .snow-one {
+        top: 5%;
+        left: 2%;
+    }
+
+    .snow-two {
+        bottom: 7%;
+        right: 2%;
+    }
+
+    .story {
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        gap: 16px;
+        padding: 0;
+        min-width: 0;
+    }
+
+    .photo-wrap {
+        flex: 0 1 auto;
+        width: 100%;
+        height: clamp(190px, 40dvh, 360px);
+        min-height: 0;
+        border-radius: 9px;
+    }
+
+    .photo-wrap img {
+        object-fit: cover;
+    }
+
+    .photo-number {
+        bottom: 13px;
+        left: 15px;
+        font-size: 10px;
+    }
+
+    .message {
+        flex: 0 1 auto;
+        width: 100%;
+        max-width: none;
+        text-align: center;
+        padding: 0 3px;
+    }
+
+    .message .eyebrow {
+        margin-bottom: 9px;
+    }
+
+    .message h2 {
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.15;
+        margin-bottom: 10px;
+    }
+
+    .message p:last-child {
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+    .controls {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        gap: 15px;
+    }
+
+    .nav-btn {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 22px;
+    }
+
+    .dots {
+        gap: 8px;
+    }
+
+    .dot {
+        width: 5px;
+        height: 5px;
+        flex-basis: 5px;
+    }
+
+    .ending {
+        padding: 18px;
+    }
+
+    .ending-card {
+        width: 100%;
+    }
+
+    .big-star {
+        font-size: 42px;
+        margin-bottom: 18px;
+    }
+
+    .ending h2 {
+        font-size: clamp(39px, 11vw, 58px);
+        margin-bottom: 18px;
+    }
+
+    .ending-card > p:not(.eyebrow):not(.sign) {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .sign {
+        font-size: 22px;
+        margin: 20px 0;
+    }
+}
+
+/* МАЛЕНЬКИЕ ЭКРАНЫ */
+
+@media (max-width: 380px) {
+    .stage {
+        padding-left: 11px;
+        padding-right: 11px;
+        padding-bottom: 72px;
+    }
+
+    .photo-wrap {
+        height: 36dvh;
+        min-height: 175px;
+    }
+
+    .story {
+        gap: 12px;
+    }
+
+    .message h2 {
+        font-size: 25px;
+    }
+
+    .message p:last-child {
+        font-size: 11px;
+    }
+
+    .controls {
+        gap: 11px;
+    }
+
+    .dots {
+        gap: 7px;
+    }
+
+    .nav-btn {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+    }
+}
+
+/* НЕБОЛЬШИЕ ЭКРАНЫ ПО ВЫСОТЕ */
+
+@media (max-height: 650px) and (max-width: 720px) {
+    .stage {
+        padding-top: 8px;
+        padding-bottom: 65px;
+    }
+
+    .story {
+        gap: 9px;
+    }
+
+    .photo-wrap {
+        height: 34dvh;
+        min-height: 150px;
+    }
+
+    .message h2 {
+        font-size: 24px;
+        margin-bottom: 7px;
+    }
+
+    .message p:last-child {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .message .eyebrow {
+        margin-bottom: 6px;
+    }
+
+    .controls {
+        bottom: 8px;
+    }
+}
